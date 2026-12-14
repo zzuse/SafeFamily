@@ -161,8 +161,6 @@ BLOCKED_SERVICE_IDS_DISABLE = [
     "xiaohongshu",
     "yy",
     "reddit",
-    "riot_games",
-    "valorant",
     "amazon_streaming",
     "zhihu",
     "twitch",
@@ -194,6 +192,8 @@ BLOCKED_SERVICE_IDS_ENABLE = [
     "roblox",
     "electronic_arts",
     "epic_games",
+    "riot_games",
+    "valorant",
 ]
 
 BLOCKED_SERVICE_IDS_ENABLE_JOINT = list(
