@@ -264,3 +264,25 @@ def test_register_user_ignores_client_role(client, monkeypatch):
 
     assert resp.status_code == 201
     assert saved["user"].role == "user"
+
+
+def test_login_page_has_lake_background(client):
+    html = client.get("/auth/login-ui").get_data(as_text=True)
+    assert 'id="lakeCanvas"' in html
+    assert 'class="lake-page"' in html
+    # The form itself is untouched.
+    assert 'name="username"' in html
+    assert 'name="password"' in html
+    for path in (
+        "js/login_lake.js",
+        "img/login_lake.webp",
+        "vendor/three/three.module.min.js",
+        "vendor/three/three.core.min.js",
+    ):
+        assert client.get(f"/static/{path}").status_code == 200, path
+
+
+def test_lake_background_is_only_on_the_login_page(client):
+    html = client.get("/auth/session-register").get_data(as_text=True)
+    assert "lakeCanvas" not in html
+    assert "login_lake" not in html

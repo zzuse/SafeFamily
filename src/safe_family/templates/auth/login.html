@@ -1,6 +1,14 @@
 {% extends "base.html" %}
+{% block head %}
+<link rel="preload" as="image" type="image/webp" media="(min-width: 901px)"
+    href="{{ url_for('static', filename='img/login_lake.webp') }}">
+{% endblock %}
+{% block body_attrs %} class="lake-page"{% endblock %}
 {% block content %}
-<div class="card">
+<div class="lake-backdrop" aria-hidden="true">
+    <canvas id="lakeCanvas"></canvas>
+</div>
+<div class="card login-card">
     <div class="card-header">Login</div>
     <div class="btn-group">
         <div>
@@ -46,4 +54,35 @@
         </div>
     </div>
 </div>
+<button class="btn btn-ghost lake-toggle" id="lakeToggle" type="button" hidden>Pause motion</button>
+{# Desktop only: phones never download the scene. Without WebGL 2, or when the
+   visitor prefers reduced motion, the still picture in styles.css remains. #}
+<script type="module">
+    const canvas = document.getElementById('lakeCanvas');
+    const toggle = document.getElementById('lakeToggle');
+    const desktop = window.matchMedia('(min-width: 901px)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = () => {
+        canvas.classList.remove('is-live');
+        toggle.hidden = true;
+    };
+    if (desktop && !reduced) {
+        try {
+            const { startLake } = await import("{{ url_for('static', filename='js/login_lake.js') }}");
+            const lake = await startLake(canvas, { onFail: still });
+            let playing = true;
+            toggle.addEventListener('click', () => {
+                playing = !playing;
+                if (playing) lake.play(); else lake.pause();
+                toggle.textContent = playing ? 'Pause motion' : 'Play motion';
+            });
+            canvas.classList.add('is-live');
+            toggle.hidden = false;
+            lake.play();
+        } catch (error) {
+            console.info('Lake background stays still:', error);
+            still();
+        }
+    }
+</script>
 {% endblock %}

@@ -2055,3 +2055,111 @@ td form button {
     border-radius: var(--sf-radius-sm);
     background: var(--sf-surface-3);
 }
+
+/* Login page: a living lake behind a glass card, on desktop only. The still
+   picture shows until js/login_lake.js has drawn its first frame, and stays
+   when WebGL is missing or motion is unwelcome. */
+.lake-backdrop {
+    display: none;
+}
+
+@media (min-width: 901px) {
+    .lake-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        background: #33475a url("../img/login_lake.webp") center / cover no-repeat;
+    }
+
+    .lake-backdrop canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1.4s ease;
+    }
+
+    .lake-backdrop canvas.is-live {
+        opacity: 1;
+    }
+
+    /* The far water is pale: shade it so the top bar and footer stay legible. */
+    .lake-backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(to bottom, rgba(10, 14, 26, .78), rgba(10, 14, 26, .38) 80px, transparent 210px),
+            linear-gradient(to top, rgba(10, 14, 26, .55), transparent 130px);
+    }
+
+    /* The page colour stays on <html>; on <body> it would cover the lake. */
+    body.lake-page {
+        background: transparent;
+    }
+
+    .lake-page .sf-shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding-bottom: 18px;
+    }
+
+    .lake-page .sf-topbar {
+        border-bottom-color: rgba(232, 236, 245, .16);
+    }
+
+    .lake-page .sf-nav a,
+    .lake-page .sf-footer,
+    .lake-page .sf-brand-tm {
+        color: rgba(232, 236, 245, .86);
+    }
+
+    .lake-page .sf-nav a:hover {
+        background: rgba(10, 14, 26, .45);
+    }
+
+    .lake-page .login-card {
+        width: 340px;
+        margin: auto 3vw auto auto;
+        padding: 26px 28px 12px;
+        background: rgba(13, 18, 32, .74);
+        border-color: rgba(232, 236, 245, .14);
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(4, 8, 18, .45);
+        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        backdrop-filter: blur(14px) saturate(1.2);
+    }
+
+    .lake-page .login-card .card-header {
+        font-size: 20px;
+    }
+
+    .lake-page .login-card label {
+        color: rgba(232, 236, 245, .80);
+    }
+
+    .lake-page .login-card input,
+    .lake-page .login-card .btn {
+        width: 100%;
+        max-width: none;
+        justify-content: center;
+    }
+
+    .lake-page .flash {
+        background: rgba(13, 18, 32, .84);
+    }
+
+    .lake-page .lake-toggle {
+        position: fixed;
+        right: 20px;
+        bottom: 14px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(232, 236, 245, .86);
+        background: rgba(13, 18, 32, .66);
+    }
+}

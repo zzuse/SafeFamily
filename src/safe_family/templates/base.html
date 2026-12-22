@@ -589,9 +589,10 @@
         /* To switch back to Quest, comment the Hearth :root and uncomment the Quest block. */
     </style>
     <script src="{{ url_for('static', filename='js/tab_title.js') }}"></script>
+    {% block head %}{% endblock %}
 </head>
 
-<body>
+<body{% block body_attrs %}{% endblock %}>
     <div class="sf-shell">
         <header class="sf-topbar">
             <div class="sf-brand">

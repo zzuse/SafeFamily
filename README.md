@@ -381,6 +381,9 @@ pytest -q tests/test_misc_routes.py::test_notes_media_public_note_for_other_user
 ### CSS
 `src/safe_family/static/css/styles.css` is hand-maintained plain CSS — edit it directly, no build step needed.
 
+### Login page background
+On desktop the login page shows a live three.js lake (`static/js/login_lake.js`; three.js r185 is vendored unmodified in `static/vendor/three/`). `static/img/login_lake.webp` is a still of the same scene. It shows while the lake loads, and stays when the visitor prefers reduced motion or the machine has no usable GPU. Phones load neither. After changing how the scene looks, replace the still with a new 1600×900 screenshot of the canvas.
+
 ## Configuration
 SafeFamily reads environment variables (dotenv supported).
 
