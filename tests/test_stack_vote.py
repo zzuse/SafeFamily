@@ -87,6 +87,8 @@ def test_slightly_crooked_stack_still_groups():
         ["5", "5"],  # agrees already
         ["7", "", "", ""],  # a single read is not a majority
         ["", "", ""],  # nothing to vote with
+        ["7", "7", "", "", "", "", "", ""],  # two reads can't decide six unread corners
+        ["7", "7", "5", "", ""],  # 2 of 5 is not two thirds of the stack
     ],
 )
 def test_leaves_unclear_stacks_alone(texts):

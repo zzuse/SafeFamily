@@ -13,7 +13,8 @@ the row starts after the front ticket's full width, which is much further.
 
 Vote: only stacks of at least ``min_stack`` corners are touched, and only when
 the most common value is read at least ``min_votes`` times and covers at least
-``min_share`` of the corners that have a value. A stack whose reads don't clearly agree is left alone, so a lone ticket
+``min_share`` of ALL the stack's corners. Unread corners count against the
+majority, so a couple of reads can't assign a value to many unread tickets. A stack whose reads don't clearly agree is left alone, so a lone ticket
 of a different game is not forced to match its neighbours.
 
 Pure Python, no torch: imported by predict.py and covered by tests/.
@@ -100,7 +101,9 @@ def stack_vote(boxes: list[dict], settings: VoteSettings | None = None) -> list[
         if not reads:
             continue
         value, count = reads.most_common(1)[0]
-        if count < s.min_votes or count / sum(reads.values()) < s.min_share:
+        # Share of the whole stack, unread corners included: two "$7" reads in
+        # a stack of eight with six blanks is not a two-thirds majority.
+        if count < s.min_votes or count / len(members) < s.min_share:
             continue
         for i in members:
             old = boxes[i].get("text") or ""
