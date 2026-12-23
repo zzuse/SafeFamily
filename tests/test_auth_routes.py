@@ -282,6 +282,13 @@ def test_login_page_has_lake_background(client):
         assert client.get(f"/static/{path}").status_code == 200, path
 
 
+def test_login_card_steps_aside_when_idle(client):
+    html = client.get("/auth/login-ui").get_data(as_text=True)
+    assert "IDLE_MS = 10000" in html
+    css = client.get("/static/css/styles.css").get_data(as_text=True)
+    assert ".login-card.is-away" in css
+
+
 def test_lake_background_is_only_on_the_login_page(client):
     html = client.get("/auth/session-register").get_data(as_text=True)
     assert "lakeCanvas" not in html

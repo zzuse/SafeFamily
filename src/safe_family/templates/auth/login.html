@@ -55,6 +55,38 @@
     </div>
 </div>
 <button class="btn btn-ghost lake-toggle" id="lakeToggle" type="button" hidden>Pause motion</button>
+{# With nobody at the keyboard or mouse, the card steps aside for the view.
+   styles.css hides it on desktop only; what was typed stays in the form. #}
+<script>
+    (() => {
+        const IDLE_MS = 10000;
+        const card = document.querySelector('.login-card');
+        let timer;
+        let restX;
+        let restY;
+        const wake = () => {
+            card.classList.remove('is-away');
+            clearTimeout(timer);
+            timer = setTimeout(() => card.classList.add('is-away'), IDLE_MS);
+        };
+        for (const type of ['pointerdown', 'keydown', 'input', 'focusin', 'wheel']) {
+            window.addEventListener(type, wake, { passive: true });
+        }
+        // Browsers also send moves when the page changes under a resting mouse,
+        // so only real travel counts.
+        window.addEventListener('pointermove', (event) => {
+            if (restX !== undefined && Math.hypot(event.clientX - restX, event.clientY - restY) < 6) return;
+            const first = restX === undefined;
+            restX = event.clientX;
+            restY = event.clientY;
+            if (!first) wake();
+        }, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) wake();
+        });
+        wake();
+    })();
+</script>
 {# Desktop only: phones never download the scene. Without WebGL 2, or when the
    visitor prefers reduced motion, the still picture in styles.css remains. #}
 <script type="module">

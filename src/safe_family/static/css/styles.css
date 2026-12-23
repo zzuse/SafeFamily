@@ -2131,6 +2131,15 @@ td form button {
         box-shadow: 0 24px 60px rgba(4, 8, 18, .45);
         -webkit-backdrop-filter: blur(14px) saturate(1.2);
         backdrop-filter: blur(14px) saturate(1.2);
+        transition: opacity .25s ease;
+    }
+
+    /* Idle visitor: fade out slowly. Only opacity changes, so the form keeps its
+       focus and stays reachable; a click where it was wakes it, nothing more. */
+    .lake-page .login-card.is-away {
+        opacity: 0;
+        pointer-events: none;
+        transition-duration: 1.4s;
     }
 
     .lake-page .login-card .card-header {
