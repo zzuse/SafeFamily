@@ -225,6 +225,28 @@ python scripts/lotto/predict.py ~/Downloads/lotto-all-YYYYMMDD.zip
 #    and writes predictions.json
 ```
 
+**Stack vote** (on by default). Tickets fanned out in one stack are the same
+game, so they have the same price. When most corners of a stack read `$7` and
+one reads `$5`, `predict.py` changes that one to `$7` and prints the change:
+
+```
+0e37af17  model 106: $1×12, $2×28, …   you 105: …
+          vote: $5 -> $7 (stack of 8)
+```
+
+- **Stacks:** corners in one row, at most 1.5 corner widths apart
+  (`--max-gap`). The next game in the row starts after the front ticket,
+  which is much further away.
+- **When it votes:** only for stacks of 3 or more, and only when at least two
+  thirds of the stack agree. A stack that doesn't clearly agree is left alone.
+- **Review:** a changed box gets a red outline on the labeling page, so you
+  glance at it once.
+- **Comparing:** the last line shows how many labeled photos were exactly
+  right with and without the vote. Use `--no-vote` to turn it off.
+- **Detector settings:** `--conf` (minimum confidence, default 0.35) and
+  `--iou` (how much two detections must overlap to merge into one, default
+  0.7). Tune them on val photos, not test.
+
 Upload `predictions.json` on `/lotto`:
 
 * **Waiting photos** get the model's boxes and values filled in. Boxes the
